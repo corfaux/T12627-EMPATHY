@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
+pyyaml>=6.0
+praat-parselmouth>=0.4.3
+# Speech-to-text: pick ONE after M4 audits the languages (FR-3.1)
+# faster-whisper>=1.0
+# openai-whisper
+pytest>=7.4

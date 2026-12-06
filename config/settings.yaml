@@ -1,0 +1,19 @@
+# All tunable values. Defaults are placeholders; M4 confirms them on pilot recordings.
+audio:
+  target_sample_rate: 16000
+  min_duration_s: 20            # FR-5.3 "too short"
+pause:
+  threshold_s: 0.5              # silences longer than this count as pauses (FR-2.3)
+  silence_db_below_peak: 30
+quality:
+  min_rms_db: -45               # FR-2.5 too quiet
+transcript:
+  min_confidence: 0.5           # FR-5.3 abstain below this
+heart_rate:
+  bin_s: 5                      # coverage = share of bins with at least one reading
+  min_coverage: 0.5             # FR-2.9
+  plausible_bpm: [35, 220]
+rest_hr:
+  method: first_minute          # or "resting_period" (FR-4.8)
+segments:
+  length_s: 30                  # FR-5.6

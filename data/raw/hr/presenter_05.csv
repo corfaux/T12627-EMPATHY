@@ -1,0 +1,6 @@
+presenter,timestamp,heart_rate_bpm,motion_context,source
+5,2026-11-19 13:10:23,133,0,apple_watch
+5,2026-11-19 13:10:32,137,0,apple_watch
+5,2026-11-19 13:10:34,138,0,apple_watch
+5,2026-11-19 13:12:02,57,0,apple_watch
+5,2026-11-19 13:13:21,97,0,apple_watch

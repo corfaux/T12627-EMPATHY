@@ -1,0 +1,27 @@
+{
+  "_note": "Written by M4 (scripts/build_thresholds.py). Placeholder values - do not use for evaluation.",
+  "wpm": {
+    "low": null,
+    "high": null
+  },
+  "pause_ratio": {
+    "low": null,
+    "high": null
+  },
+  "filler_per_min": {
+    "low": null,
+    "high": null
+  },
+  "pitch_sd_hz": {
+    "low": null,
+    "high": null
+  },
+  "intensity_sd_db": {
+    "low": null,
+    "high": null
+  },
+  "hr_delta_bpm": {
+    "low": null,
+    "high": null
+  }
+}

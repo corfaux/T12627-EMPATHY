@@ -1,0 +1,47 @@
+{
+  "_note": "FR-5.5: 10-15 comments, each worded as a possible indicator. Placeholders below.",
+  "entries": [
+    {
+      "id": "pace_fast",
+      "cue": "wpm",
+      "status": "elevated",
+      "text": "TODO: Your pace was faster than your usual in this recording."
+    },
+    {
+      "id": "pace_slow",
+      "cue": "wpm",
+      "status": "reduced",
+      "text": "TODO"
+    },
+    {
+      "id": "pause_high",
+      "cue": "pause_ratio",
+      "status": "elevated",
+      "text": "TODO"
+    },
+    {
+      "id": "filler_high",
+      "cue": "filler_per_min",
+      "status": "elevated",
+      "text": "TODO"
+    },
+    {
+      "id": "pitch_var",
+      "cue": "pitch_sd_hz",
+      "status": "elevated",
+      "text": "TODO"
+    },
+    {
+      "id": "hr_up",
+      "cue": "hr_delta_bpm",
+      "status": "elevated",
+      "text": "TODO: Heart rate rose above your resting level. Many things can cause this."
+    },
+    {
+      "id": "insufficient",
+      "cue": null,
+      "status": "insufficient_evidence",
+      "text": "There was not enough reliable evidence to say how nervous the delivery may have been."
+    }
+  ]
+}
