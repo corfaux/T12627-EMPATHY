@@ -46,7 +46,7 @@ Status as of 7 December 2026. Update this table as pieces land.
 | **M2** Voice and heart rate | TBD | Parselmouth features, quality flag, heart-rate features | Heart-rate loader and tests done; acoustic features still stubbed |
 | **M3** Transcript and fluency | TBD | Speech-to-text, WPM, filler counts, transcript confidence | Filler and WPM helpers done; transcription not chosen yet |
 | **M4** Data and calibration | TBD | Audit, preprocessing, thresholds, reference labels, resting level, baselines | Heart-rate windows and summary done; everything else stubbed |
-| **M5** Rules and feedback | TBD | Cue flags, indicator, abstain, feedback selection | Cue flagging done; indicator, feedback and segments stubbed |
+| **M5** Rules and feedback | Natt | Cue flags, indicator, abstain, feedback selection | Cue flagging done; indicator, feedback and segments stubbed |
 
 
 M1 (UI) calls `pipeline.run_analysis(...)` and displays the returned dict.
