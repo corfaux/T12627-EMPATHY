@@ -37,12 +37,17 @@ flowchart LR
 ```
  
 ## Layout
-| Module | Folder | Owner | Does |
-|---|---|---|---|
-| M2 | `m2_features` | TBD | Parselmouth acoustics + heart-rate features |
-| M3 | `m3_fluency` | TBD | Speech-to-text, WPM, filler words |
-| M4 | `m4_calibration` | TBD | Data audit, preprocessing, thresholds, labels, baseline |
-| M5 | `m5_rules` | TBD | Cue flags, indicator, abstain, feedback selection |
+ 
+Status as of 7 December 2026. Update this table as pieces land.
+ 
+| Module | Owner | Responsibility | Status |
+| --- | --- | --- | --- |
+| **M1** UI | TBD | Upload or record, consent notice, results screen with graphs, self-report rating | Not started |
+| **M2** Voice and heart rate | TBD | Parselmouth features, quality flag, heart-rate features | Heart-rate loader and tests done; acoustic features still stubbed |
+| **M3** Transcript and fluency | TBD | Speech-to-text, WPM, filler counts, transcript confidence | Filler and WPM helpers done; transcription not chosen yet |
+| **M4** Data and calibration | TBD | Audit, preprocessing, thresholds, reference labels, resting level, baselines | Heart-rate windows and summary done; everything else stubbed |
+| **M5** Rules and feedback | TBD | Cue flags, indicator, abstain, feedback selection | Cue flagging done; indicator, feedback and segments stubbed |
+
 
 M1 (UI) calls `pipeline.run_analysis(...)` and displays the returned dict.
 
@@ -98,22 +103,67 @@ M1 (UI) calls `pipeline.run_analysis(...)` and displays the returned dict.
  
 - Python 3.10 or newer
 - [ffmpeg](https://ffmpeg.org/) on your PATH (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`)
-
-
-## Setup
-```
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+ 
+### Installation
+ 
+```bash
+git clone https://github.com/corfaux/T12627-EMPATHY.git
+cd T12627-EMPATHY
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .
 pytest
 ```
+ 
+### Add the data
+ 
+Get the recordings and heart-rate files from the team's shared folder (they are not in Git) and place them under `data/`:
+ 
+```
+data/raw/audio/        recordings
+data/raw/hr/           presenter_01.csv ... presenter_13.csv, summary.csv
+```
+ 
+Heart-rate files have the columns `presenter, timestamp, heart_rate_bpm, motion_context, source`. Each file is already cut to
+one presenter's recording window (see `config/presenter_windows.csv`).
+ 
+---
+ 
+## Usage
+ 
+Run a module on its own:
+ 
+```bash
+python -m speech_feedback.m2_features.cli path/to/audio.wav --hr data/raw/hr/presenter_08.csv
+python -m speech_feedback.m3_fluency.cli  path/to/audio.wav
+```
+ 
+Run the whole pipeline:
+ 
+```python
+from speech_feedback.pipeline import run_analysis
+ 
+out = run_analysis(
+    "data/processed/wav/presenter_08.wav",
+    hr_path="data/raw/hr/presenter_08.csv",
+)
+print(out["result"]["indicator"])   # low / moderate / high / insufficient_evidence
+print(out["result"]["feedback"])
+```
+ 
+Data scripts:
+ 
+```bash
+python scripts/run_audit.py          # writes data/logs/data_audit.csv
+python scripts/build_thresholds.py   # writes config/thresholds.json
+python scripts/evaluate.py           # compares indicators with reference labels
+```
+ 
+Functions still marked as stubs return `"stub": true` or raise `NotImplementedError` until their owner replaces them.
+ 
+---
 
-## Run a module on its own (FR-2.6, FR-3.5)
-```
-python -m speech_feedback.m2_features.cli  path/to/audio.wav [--hr path/to/hr.xlsx]
-python -m speech_feedback.m3_fluency.cli   path/to/audio.wav
-```
-Stubbed functions return `"stub": true`. Remove that key when you replace the stub.
 
 ## Heart-rate files
 `data/hr_by_presenter/` (columns: presenter, timestamp, heart_rate_bpm, motion_context, source). Windows are in
@@ -130,5 +180,10 @@ No module imports another module's internals. A real implementation must not ret
 - `data/` is git-ignored. Never commit recordings, heart-rate files, transcripts or labels.
 - Confirm participant consent covers analysis of recordings and heart-rate data before using any file.
 - Nothing leaves the team's machines.
+
+## Contributing
+ 
+Branch naming, review rules and how to replace a stub are in [CONTRIBUTING.md](CONTRIBUTING.md).
+ 
 
 
