@@ -25,7 +25,7 @@ All participants in this project are undergraduate students of the [Department o
 This is the final project for the course **EMPATHY - Empathic Computing in Human-System Interaction** at De La Salle University.
 
 Niña Rica Abogadie
-Email: 
+Email: nina_abogadie@dlsu.edu.ph
 
 Rachel Angeline Alba
 Email: rachel_alba@dlsu.edu.ph
