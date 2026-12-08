@@ -1,0 +1,275 @@
+/* Crisp 0px radius on containers, expanders, inputs, alerts */
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="stExpander"] details,
+[data-testid="stTextArea"] textarea,
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div {
+  border-radius: 0 !important;
+  border-color: var(--line) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* Modal: keep the dialog card unblurred */
+[data-testid="stDialog"] *,
+[data-baseweb="modal"] *,
+dialog,
+dialog[open] {
+  border-radius: 0 !important;
+}
+
+[data-testid="stDialog"] dialog,
+[data-testid="stDialog"] [role="dialog"],
+[data-testid="stDialog"] [data-baseweb="modal"],
+[data-baseweb="modal"],
+[role="dialog"],
+dialog[open] {
+  border-radius: 0 !important;
+  border: 1px solid var(--line-dark) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 18px 50px var(--shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-testid="stDialog"] [role="dialog"] > div,
+[data-baseweb="modal"] > div,
+[role="dialog"] > div {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+[data-testid="stDialog"],
+div:has(> [data-baseweb="modal"]) {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: color-mix(in srgb, var(--canvas) 72%, transparent) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  z-index: 1000000 !important;
+}
+
+/* Directly blur every page block behind the modal */
+body:has([data-baseweb="modal"], [role="dialog"], [data-testid="stDialog"], dialog[open])
+  .block-container
+  > [data-testid="stVerticalBlock"]
+  > div:not(:has([data-baseweb="modal"], [role="dialog"], [data-testid="stDialog"], dialog[open])) {
+  filter: blur(6px) !important;
+  pointer-events: none !important;
+  transition: filter 150ms ease;
+}
+
+/* Buttons */
+button[kind="primary"],
+[data-testid="stBaseButton-primary"],
+[data-testid="baseButton-primary"] {
+  min-height: 42px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--accent) !important;
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+
+button[kind="primary"] *,
+[data-testid="stBaseButton-primary"] *,
+[data-testid="baseButton-primary"] * {
+  color: #ffffff !important;
+}
+
+button[kind="primary"]:disabled,
+[data-testid="stBaseButton-primary"]:disabled,
+[data-testid="baseButton-primary"]:disabled {
+  border-color: var(--line) !important;
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+}
+
+button[kind="primary"]:disabled *,
+[data-testid="stBaseButton-primary"]:disabled *,
+[data-testid="baseButton-primary"]:disabled * {
+  color: var(--muted) !important;
+}
+
+button[kind="secondary"],
+[data-testid="stBaseButton-secondary"],
+[data-testid="baseButton-secondary"],
+.stDownloadButton button {
+  min-height: 42px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--ink) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+
+button[kind="secondary"] *,
+[data-testid="stBaseButton-secondary"] *,
+[data-testid="baseButton-secondary"] *,
+.stDownloadButton button * {
+  color: var(--ink) !important;
+}
+
+button[kind="secondary"]:hover,
+[data-testid="stBaseButton-secondary"]:hover,
+[data-testid="baseButton-secondary"]:hover,
+.stDownloadButton button:hover {
+  background: var(--surface) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+/* Clickable 2-card method selector (st.radio) */
+[data-testid="stRadio"] div[role="radiogroup"] {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"] {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 14px !important;
+  align-items: center !important;
+  min-height: 92px !important;
+  padding: 18px !important;
+  margin: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+  cursor: pointer !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"]::before {
+  content: "" !important;
+  order: 1 !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  border: 1px solid var(--line) !important;
+  background-color: var(--surface) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 20px 20px !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"]:first-of-type::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7378' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='3' width='7' height='11' rx='4'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7'/%3E%3C/svg%3E") !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"]:last-of-type::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7378' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5'/%3E%3C/svg%3E") !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"] > div:last-of-type {
+  order: 2 !important;
+  flex: 1 !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-of-type {
+  order: 3 !important;
+  margin-left: auto !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
+  border-color: var(--line-dark) !important;
+  background: var(--surface) !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
+  border: 2px solid var(--accent) !important;
+  padding: 17px !important;
+  background: color-mix(in srgb, var(--accent) 7%, var(--paper)) !important;
+}
+
+[data-testid="stRadio"] label[data-baseweb="radio"] p {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--ink) !important;
+}
+
+@media (max-width: 680px) {
+  [data-testid="stRadio"] div[role="radiogroup"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* File uploader */
+[data-testid="stFileUploaderDropzone"] {
+  border-radius: 0 !important;
+  border: 1px dashed var(--line-dark) !important;
+  background: color-mix(in srgb, var(--paper) 82%, var(--surface)) !important;
+  color: var(--ink) !important;
+  padding: 16px !important;
+}
+
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderFile"] * {
+  color: var(--ink) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] small {
+  color: var(--muted) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+  border-radius: 0 !important;
+  border: 1px solid var(--line-dark) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* Tabs */
+[data-baseweb="tab-list"] {
+  gap: 28px !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: transparent !important;
+}
+
+[data-baseweb="tab"] {
+  padding: 0 0 12px 0 !important;
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  background: transparent !important;
+}
+
+[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+[data-baseweb="tab-highlight"] {
+  background-color: var(--ink) !important;
+  height: 2px !important;
+}
+
+/* Audio recorder, sliders, checkboxes */
+[data-testid="stAudioInput"] > div {
+  border-radius: 0 !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+[data-testid="stAudioInput"] span,
+[data-testid="stAudioInput"] button,
+[data-testid="stCheckbox"] label *,
+[data-testid="stSlider"] [data-testid="stTickBar"] *,
+[data-testid="stSlider"] [data-testid="stThumbValue"] {
+  color: var(--ink) !important;
+}
