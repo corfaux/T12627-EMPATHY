@@ -2,11 +2,25 @@
 audio:
   target_sample_rate: 16000
   min_duration_s: 20            # FR-5.3 "too short"
+pitch:                          # FR-2.1, two-pass range (De Looze & Hirst 2008)
+  floor_hz: 60                  # first pass: wide range for any speaker
+  ceiling_hz: 700
+  floor_factor: 0.75            # second pass: floor = 0.75 * Q1 of first-pass F0
+  ceiling_factor: 1.5           #              ceiling = 1.5 * Q3 of first-pass F0
+  time_step_s: 0.01
 pause:
   threshold_s: 0.5              # silences longer than this count as pauses (FR-2.3)
-  silence_db_below_peak: 30
+  # Silence = intensity below floor + fraction * (speech level - floor), per file.
+  # A fixed "N dB below peak" rule finds no pauses in our room recordings:
+  # the background is only ~15-20 dB below the loudest speech.
+  noise_percentile: 5           # noise floor estimate (dB percentile of all frames)
+  speech_percentile: 95         # speech level estimate
+  threshold_fraction: 0.3
+  min_sounding_s: 0.1           # sounding bursts shorter than this are treated as silence
 quality:
-  min_rms_db: -45               # FR-2.5 too quiet
+  min_rms_db: -45               # FR-2.5 too quiet (dBFS of the whole file)
+  min_snr_db: 10                # FR-2.5 too noisy (speech level - noise floor, dB)
+  min_voiced_s: 5               # FR-2.5 too little voiced speech to measure pitch
 transcript:
   min_confidence: 0.5           # FR-5.3 abstain below this
 heart_rate:

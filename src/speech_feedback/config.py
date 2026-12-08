@@ -20,5 +20,17 @@ def load_thresholds(path: Path | None = None) -> dict:
     return json.loads((path or CONFIG_DIR / "thresholds.json").read_text())
 
 
+def load_presenter_windows(path: Path | None = None) -> dict[int, dict]:
+    """{presenter: {"start": "YYYY-MM-DD HH:MM:SS", "end": ..., "source": ...}} from presenter_windows.csv."""
+    import csv
+    p = path or CONFIG_DIR / "presenter_windows.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="") as f:
+        return {int(r["presenter"]): {"start": f"{r['date']} {r['start']}", "end": f"{r['date']} {r['end']}",
+                                      "source": r.get("source")}
+                for r in csv.DictReader(f) if r.get("presenter")}
+
+
 def load_feedback_bank() -> list[dict]:
     return json.loads((CONFIG_DIR / "feedback_bank.json").read_text())["entries"]
