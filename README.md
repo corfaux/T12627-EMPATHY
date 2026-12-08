@@ -7,7 +7,7 @@
 
 ## Table of contents
 
-1. [Project title and team members](#1-project-title-and-team-members)
+1. [Team Members](#1-team-members)
 2. [Project overview](#2-project-overview)
 3. [Submission contents](#3-submission-contents)
 4. [Tools and dependencies](#4-tools-and-dependencies)
@@ -18,31 +18,30 @@
 9. [Contributing](#9-contributing)
 
 
-## Team Members
+## 1. Team Members
 
 All participants in this project are undergraduate students of the [Department of Software Technology](https://old.dlsu.edu.ph/colleges/ccs/academic-departments/software-technology/) at [De La Salle University](https://www.dlsu.edu.ph/).
 
-This is the final project for the course **EMPATHY - Empathic Computing in Human-System Interaction** at De La Salle University.
+**Niña Rica Abogadie**<br>
+Email: 
 
-Niña Rica Abogadie
-Email: nina_abogadie@dlsu.edu.ph
-
-Rachel Angeline Alba
+**Rachel Angeline Alba**<br>
 Email: rachel_alba@dlsu.edu.ph
 
-Angel Arwen Reyes
+**Angel Arwen Reyes**<br>
 Email: angel_arwen_reyes@dlsu.edu.ph
 
-Ashley Paulianna Reyes
+**Ashley Paulianna Reyes**<br>
 Email: ashley_reyes@dlsu.edu.ph
 
-Gabriel Villas
+**Gabriel Villas**<br>
 Email: gabriel_villas@dlsu.edu.ph
 
-
----
+This is the final project for the course **EMPATHY - Empathic Computing in Human-System Interaction**.
 
 ## 2. Project overview
+
+<h2>Project: Developing an Adaptive Automated System for Public Speaking Skills Training</h2>
 
 ### The problem
 
@@ -102,14 +101,33 @@ flowchart LR
 - **No model training.** Engineered features and pretrained tools only; cutoffs come from our own recordings.
 - **Fair to individual style.** A fast pace, higher pitch or pauses are never penalized by default; they are compared with the user's baseline or the group range.
 
----
-
 ## 3. Submission contents
 
 ### Repository layout
 
 ```
 .
+├── .streamlit/
+│   └── config.toml            Streamlit base theme defaults (light mode & #2563eb accent)
+├── app/                       M1 Streamlit web interface
+│   ├── streamlit_app.py       Entry point, session state defaults, screen routing
+│   ├── components/            Shared UI components
+│   │   ├── chrome.py          Header (brand mark, step label, theme toggle) & footer
+│   │   ├── consent_modal.py   Privacy & consent modal + declined-consent banner
+│   │   └── metric_card.py     Measured-feature cards with threshold range markers
+│   ├── services/
+│   │   └── analyzer.py        Temp file handling, optional WAV prep, pipeline bridge
+│   ├── styles/                Light/dark theme loader and stylesheets
+│   │   ├── theme.py
+│   │   ├── base.css
+│   │   ├── widgets.css
+│   │   └── components.css
+│   └── views/                 Screen views
+│       ├── upload_view.py     Consent gate, record now / upload file, HR & calibration inputs
+│       ├── analyzing_view.py  Processing state + pipeline execution & screen routing
+│       ├── results_view.py    Overview, transcript & key points, timeline, self-report
+│       ├── abstain_view.py    Insufficient-evidence screen + reliable metrics + tip
+│       └── error_view.py      Error recovery screen
 ├── config/                    Tunable values (edit these, not the code)
 │   ├── settings.yaml          Audio, pause, quality and heart-rate settings
 │   ├── thresholds.json        Low/high cutoffs per cue (written by M4, read by M5)
@@ -145,6 +163,8 @@ flowchart LR
 
 | Path | Description |
 | --- | --- |
+| `app/` | Streamlit UI (M1): consent gate, in-app recording or file upload, analyzing state, results, abstain and error screens. Calls `pipeline.run_analysis()` via `app/services/analyzer.py`. |
+| `.streamlit/config.toml` | Default Streamlit theme settings (light palette and `#2563eb` accent). |
 | `src/speech_feedback/pipeline.py` | `run_analysis()` runs M2, M3 and M5 and returns one dict. The UI calls this. |
 | `src/speech_feedback/contracts.py` | Plain-dict shapes shared by all modules, plus stubs. Modules talk **only** through these dicts and never import each other's internals. |
 | `src/speech_feedback/m2_features/` | Voice features (`acoustic.py`), heart-rate features (`heart_rate.py`), quality flag (`quality.py`), command-line entry (`cli.py`). |
@@ -162,7 +182,7 @@ flowchart LR
 
 | Module | Folder | Responsibility |
 | --- | --- | --- |
-| **M1** UI | _not added yet_ | Record or upload, consent notice, results screen with graphs, self-report rating |
+| **M1** UI | `app/` | Consent notice, record or upload, results/abstain/error screens with graphs, self-report rating |
 | **M2** Voice and heart rate | `m2_features` | Parselmouth features, quality flag, heart-rate features |
 | **M3** Transcript and fluency | `m3_fluency` | Speech-to-text, WPM, filler counts, transcript confidence |
 | **M4** Data and calibration | `m4_calibration` | Audit, preprocessing, thresholds, reference labels, resting level, baselines |
@@ -170,17 +190,27 @@ flowchart LR
 
 ### Implementation status
 
-As of 7 December 2026. _Update this table before submitting._
+As of 8 December 2026. _Update this table before submitting._
 
 | Module | Done | Still stubbed or missing |
 | --- | --- | --- |
-| M1 | Wireframes planned | App not added to the repo yet |
+| M1 | Streamlit UI (`app/`) wired to `run_analysis()` with consent modal, record/upload, results, abstain, error views and light/dark theme | Real outputs depend on M2–M5 replacing stubs |
 | M2 | Heart-rate loading, summary (mean, max, change from rest, coverage, plausibility) and tests | Parselmouth voice features, quality noise estimate |
 | M3 | Filler counting and words-per-minute helpers and tests | Speech-to-text wrapper (model not chosen) |
 | M4 | Heart-rate recording windows and per-presenter summary | Audit, preprocessing, thresholds, baselines, resting-level choice |
 | M5 | Cue flagging | Indicator rules, abstain logic, segments, feedback selection, feedback comments |
 
----
+### How M1 connects to M2–M5
+
+The UI stays decoupled from module internals and exchanges data through `speech_feedback.pipeline.run_analysis()` and the contract dicts in `contracts.py`:
+
+| Module | Connection to `app/` | What the UI reads or triggers |
+| --- | --- | --- |
+| **Pipeline** | `app/services/analyzer.py` | Saves uploaded/recorded bytes to temp files, loads `config/thresholds.json`, calls `run_analysis(audio_path, hr_path, calib_path, thresholds)`, and cleans up temp files afterward. |
+| **M4** (`m4_calibration`) | `analyzer.py`, `metric_card.py` | Calls `to_standard_wav()` for non-WAV uploads (falls back to the raw path while stubbed). Reads `config/thresholds.json` for typical-range bars; passes `calib_path` into `run_analysis()` for `compute_baseline()`. |
+| **M2** (`m2_features`) | `results_view.py`, `abstain_view.py`, `metric_card.py` | Displays `duration_s`, `pause.ratio`, `segments` (timeline chart), and `heart_rate` (`delta_from_rest_bpm`, `mean_bpm`, and HR time-series via `load_hr_file()` when `available` is `True`). |
+| **M3** (`m3_fluency`) | `results_view.py`, `metric_card.py` | Displays `wpm`, `filler_per_min`, and `transcript` (in the **Transcript & key points** tab). |
+| **M5** (`m5_rules`) | `analyzing_view.py`, `results_view.py`, `abstain_view.py` | Routes `indicator == "insufficient_evidence"` to `abstain_view.py` (with `abstain_reason`), and `"low"` / `"moderate"` / `"high"` to `results_view.py` (indicator scale and up to 2 `feedback` cards). Any exception routes to `error_view.py`. |
 
 ## 4. Tools and dependencies
 
@@ -189,6 +219,7 @@ As of 7 December 2026. _Update this table before submitting._
 | Area | Tool | Version | Used for |
 | --- | --- | --- | --- |
 | Language | Python | 3.10+ | Whole prototype |
+| Web UI | [Streamlit](https://streamlit.io/) | >= 1.40 | Interactive post-session UI (`app/`) |
 | Voice analysis | [Parselmouth](https://github.com/YannickJadoul/Parselmouth) (`praat-parselmouth`) | >= 0.4.3 | Pitch, intensity, pauses |
 | Data handling | pandas, NumPy | >= 2.0, >= 1.24 | Heart-rate files, feature tables |
 | Spreadsheet I/O | openpyxl | >= 3.1 | Reading `.xlsx` heart-rate exports |
@@ -204,7 +235,7 @@ As of 7 December 2026. _Update this table before submitting._
 
 ### UI
 
-Planned: a Streamlit app that lets the user record or upload a speech, then shows the results.
+A modular Streamlit app in `app/` that presents a consent dialog, lets the user record in-browser or upload a speech recording (with optional smartwatch heart-rate and calibration files), and shows the post-session results, abstain, or error screens.
 
 ### Data
 
@@ -218,8 +249,6 @@ Planned: a Streamlit app that lets the user record or upload a speech, then show
 - `data/` is git-ignored. Never commit recordings, heart-rate files, transcripts or labels.
 - Confirm participant consent covers analysis of recordings and heart-rate data before using any file.
 - Nothing leaves the team's machines.
-
----
 
 ## 5. Setup and execution
 
@@ -235,7 +264,7 @@ Planned: a Streamlit app that lets the user record or upload a speech, then show
 git clone https://github.com/corfaux/T12627-EMPATHY.git
 cd T12627-EMPATHY
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -298,7 +327,29 @@ Functions still marked as stubs return `"stub": true` or raise `NotImplementedEr
 
 ### 6. Run the app
 
-_Not available yet. When added, document the command here (for example `streamlit run app/streamlit_app.py`)._
+Make sure your virtual environment is active and `streamlit>=1.40` (listed in `requirements.txt`) plus `pip install -e .` are installed:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+streamlit run app/streamlit_app.py
+```
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+streamlit run app/streamlit_app.py
+```
+
+If `streamlit` is not recognized on Windows, run:
+
+```powershell
+python -m streamlit run app/streamlit_app.py
+```
+
+Open the URL printed in the terminal (by default `http://localhost:8501`).
+
+> **Note while stubs are active:** `m5_rules/indicator.py` currently returns `insufficient_evidence`, so analyzing a recording will route to `abstain_view.py` (**Not enough evidence**) until M5's `decide()` is implemented.
 
 ### Configuration
 
@@ -311,8 +362,6 @@ Tunable values live in `config/`, not in the code.
 | `fillers.yaml` | Filler words per language code |
 | `feedback_bank.json` | Pre-written comments; each has an `id`, a `cue`, a `status` and `text` |
 | `presenter_windows.csv` | `presenter, date, start, end, source, exer_bin` per recording |
-
----
 
 ## 6. Expected outputs
 
@@ -376,14 +425,15 @@ Tunable values live in `config/`, not in the code.
 - `drivers` lists the cues that produced the decision, so the result can be explained.
 - At most two feedback items are returned, worded as possible indicators and never as a diagnosis.
 
-### Results screen (planned)
+### Results screen
 
 After analysis finishes, the app shows:
 
 - the indicator ("possible indicator of nervousness: moderate") or an "insufficient evidence" message with the reason;
 - one or two priority feedback points;
-- the measured values (words per minute, pause ratio, fillers per minute, heart-rate change from resting level), each as a number and a chart;
-- a short self-report rating (1 to 5) for later comparison.
+- the measured values (words per minute, pause ratio, fillers per minute, heart-rate change from resting level), each as a number and range indicator, plus an optional heart-rate chart;
+- transcript & key points checklist and recording timeline tabs;
+- a short self-report rating (1 to 5) and JSON results export.
 
 ### File outputs
 
@@ -398,14 +448,12 @@ After analysis finishes, the app shows:
 Evaluation is reported as counts and agreement, not statistical claims, because the sample is small. Some participants are held
 out of threshold-building so tuning and testing do not use the same people.
 
----
-
 ## 7. Known limitations
 
 ### Incomplete features
 
 See the [implementation status table](#implementation-status). In short: voice features, speech-to-text, preprocessing,
-thresholds, the indicator rules, the feedback comments and the app are not finished. While `thresholds.json` holds `null`
+thresholds, the indicator rules and the feedback comments are not finished. While `thresholds.json` holds `null`
 values, every cue is treated as typical, so results are not meaningful.
 
 ### Limitations of the approach
@@ -424,8 +472,6 @@ values, every cue is treated as typical, so results are not meaningful.
 - The prototype analyzes finished recordings only; there is no live feedback.
 - Participant data cannot be shared, so reviewers can run the stubs and tests but not the full analysis without the team's files.
 - The default settings in `config/settings.yaml` are placeholders until M4 confirms them on the pilot recordings.
-
----
 
 ## 8. References
 

@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #242629;
+  --muted: #6f7378;
+  --line: #c9ccd0;
+  --line-dark: #93979c;
+  --paper: #ffffff;
+  --surface: #f3f4f5;
+  --surface-2: #e7e9eb;
+  --accent: #2563eb;
+  --canvas: #dfe1e3;
+  --shadow: rgba(32, 34, 36, 0.1);
+}
+
+/* Hide default Streamlit chrome */
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+#MainMenu,
+footer {
+  display: none !important;
+}
+[data-testid="stHeader"] {
+  background: transparent !important;
+  height: 0 !important;
+}
+
+/* Canvas + centered Figma paper frame */
+.stApp,
+[data-testid="stAppViewContainer"] {
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+  font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+}
+
+[data-testid="stMain"] {
+  background: transparent !important;
+}
+
+.block-container {
+  max-width: 1080px !important;
+  margin: 28px auto !important;
+  padding: 28px 56px 40px !important;
+  border: 1px solid var(--line-dark) !important;
+  background: var(--paper) !important;
+  box-shadow: 0 12px 30px var(--shadow) !important;
+}
+
+@media (max-width: 680px) {
+  .block-container {
+    margin: 0 !important;
+    padding: 18px !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+}
+
+h1, h2, h3, h4, p, label, span, div {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink) !important;
+}
+
+h1 {
+  font-size: 34px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+}
+
+h2 {
+  font-size: 20px !important;
+  font-weight: 650 !important;
+}
+
+/* Force Streamlit's Markdown, labels, and captions to respect light/dark tokens */
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] span,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label {
+  color: var(--ink) !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stTooltipIcon"] svg {
+  color: var(--muted) !important;
+}
