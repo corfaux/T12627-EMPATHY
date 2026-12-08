@@ -37,7 +37,7 @@ Ashley Paulianna Reyes
 Email: ashley_reyes@dlsu.edu.ph
 
 Gabriel Villas
-Email: 
+Email: gabriel_villas@dlsu.edu.ph
 
 
 ---
