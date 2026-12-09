@@ -271,6 +271,8 @@ Run one module on its own:
 ```bash
 python -m speech_feedback.m2_features.cli path/to/audio.wav --hr data/raw/hr/presenter_08.csv
 python -m speech_feedback.m3_fluency.cli  path/to/audio.wav
+python -m speech_feedback.m5_rules.cli --demo                   # for sample data
+python -m speech_feedback.m5_rules.cli m2.json m3.json          # for real files once they exist
 ```
 
 Run the whole pipeline from Python:

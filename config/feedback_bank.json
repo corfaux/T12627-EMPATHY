@@ -5,30 +5,54 @@
       "id": "pace_fast",
       "cue": "wpm",
       "status": "elevated",
-      "text": "TODO: Your pace was faster than your usual in this recording."
+      "text": "Your pace was faster than your reference range in this recording. A fast pace can be a possible indicator of nervousness. Try planning short pauses after each key point."
     },
     {
       "id": "pace_slow",
       "cue": "wpm",
       "status": "reduced",
-      "text": "TODO"
+      "text": "Your pace was slower than your reference range in this recording. A slow pace may be a deliberate style, or a possible indicator of hesitation. Consider whether this style suits your audience."
     },
     {
       "id": "pause_high",
       "cue": "pause_ratio",
       "status": "elevated",
-      "text": "TODO"
+      "text": "There were more pauses in this recording than your reference range. Pauses can add emphasis, but a high number of them can be a possible indicator of hesitation. Check whether any of your pauses came from losing your place or train of thought."
+    },
+    {
+      "id": "pause_low",
+      "cue": "pause_ratio", 
+      "status": "reduced",
+      "text": "There were less pauses than the reference range in this recording. This can possibly indicate confidence, or it may be a possible indicator of rushing. Rushing through ideas may also be a possible indicator of nervousness. Try planning short pauses after each key point."
     },
     {
       "id": "filler_high",
       "cue": "filler_per_min",
       "status": "elevated",
-      "text": "TODO"
+      "text": "Filler words appeared more often than the reference range in this recording. This can be a possible indicator of nervousness. Replacing filler words with a brief pause is a common technique to reduce them."
     },
     {
       "id": "pitch_var",
       "cue": "pitch_sd_hz",
       "status": "elevated",
+      "text": "TODO"
+    },
+    {
+      "id": "pitch_flat",
+      "cue": "pitch_sd_hz",
+      "status": "reduced",
+      "text": "TODO"
+    },
+    {
+      "id": "volume_var",
+      "cue": "intensity_sd_db",
+      "status": "elevated",
+      "text": "TODO"
+    },
+    {
+      "id": "volume_flat",
+      "cue": "intensity_sd_db",
+      "status": "reduced",
       "text": "TODO"
     },
     {
