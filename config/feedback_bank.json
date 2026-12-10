@@ -31,35 +31,35 @@
       "status": "elevated",
       "text": "Filler words appeared more often than the reference range in this recording. This can be a possible indicator of nervousness. Replacing filler words with a brief pause is a common technique to reduce them."
     },
-    {
+        {
       "id": "pitch_var",
       "cue": "pitch_sd_hz",
       "status": "elevated",
-      "text": "TODO"
+      "text": "Your pitch varied more than your reference range in this recording. Expressive pitch is usually a strength, but large swings can be a possible indicator of tension or excitement. Try slowing down slightly on your key points to keep your tone steady."
     },
     {
       "id": "pitch_flat",
       "cue": "pitch_sd_hz",
       "status": "reduced",
-      "text": "TODO"
+      "text": "Your pitch varied less than your reference range in this recording. A steady tone can be a calm style, or a possible indicator of tension. Try emphasizing one or two key words in each sentence to add variety."
     },
     {
       "id": "volume_var",
       "cue": "intensity_sd_db",
       "status": "elevated",
-      "text": "TODO"
+      "text": "Your volume changed more than your reference range in this recording. Variation can add emphasis, but large changes can be a possible indicator of uneven control. Try keeping a steady speaking volume and raising it only for your main points."
     },
     {
       "id": "volume_flat",
       "cue": "intensity_sd_db",
       "status": "reduced",
-      "text": "TODO"
+      "text": "Your volume stayed more constant than your reference range in this recording. This can be a controlled style, or a possible indicator of a monotone delivery. Try giving your main points a little more emphasis."
     },
     {
       "id": "hr_up",
       "cue": "hr_delta_bpm",
       "status": "elevated",
-      "text": "TODO: Heart rate rose above your resting level. Many things can cause this."
+      "text": "Your heart rate was higher than your opening level during this recording. Many things can cause this, including movement and excitement, so it is only a supporting signal and not a measure of nervousness on its own."
     },
     {
       "id": "insufficient",
