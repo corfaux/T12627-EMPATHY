@@ -409,6 +409,38 @@ After analysis finishes, the app shows:
 - transcript & key points checklist and recording timeline tabs;
 - a short self-report rating (1 to 5) and JSON results export.
 
+#### Overview: indicator, priority feedback and measured values
+
+<p align="center">
+  <img src="docs/moderate_results.png" alt="Results overview showing a moderate possible indicator of nervousness, two priority feedback points and measured-feature cards" width="700">
+</p>
+
+#### Heart-rate chart (shown when smartwatch data is added)
+
+<p align="center">
+  <img src="docs/bpm_graph.png" alt="Heart rate over the recording" width="700">
+</p>
+
+#### Transcript & key points
+
+<p align="center">
+  <img src="docs/transcript_results.png" alt="Transcript & key points tab showing the generated transcript and a key-point checklist" width="700">
+</p>
+
+#### Recording timeline
+
+<p align="center">
+  <img src="docs/features_results.png" alt="Recording timeline tab plotting delivery cues per segment across the speech" width="700">
+</p>
+
+#### Insufficient evidence
+
+When the system abstains, it says why and still shows the metrics it could measure reliably.
+
+<p align="center">
+  <img src="docs/inconclusive_results.png" alt="Insufficient-evidence screen with the abstain reason, reliable metrics and a recording tip" width="700">
+</p>
+
 ### File outputs
 
 | Output | Produced by | Contents |
