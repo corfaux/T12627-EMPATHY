@@ -5,6 +5,7 @@ pyyaml>=6.0
 praat-parselmouth>=0.4.3
 # Speech-to-text: pick ONE after M4 audits the languages (FR-3.1)
 # faster-whisper>=1.0
-# openai-whisper
+openai-whisper
+soundfile
 pytest>=7.4
 streamlit>=1.40
