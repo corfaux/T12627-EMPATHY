@@ -17,8 +17,8 @@ def load_fillers() -> dict:
 
 
 def load_thresholds(path: Path | None = None) -> dict:
-    return json.loads((path or CONFIG_DIR / "thresholds.json").read_text())
-
+    data = json.loads((path or CONFIG_DIR / "thresholds.json").read_text())
+    return data.get("features", data)
 
 def load_presenter_windows(path: Path | None = None) -> dict[int, dict]:
     """{presenter: {"start": "YYYY-MM-DD HH:MM:SS", "end": ..., "source": ...}} from presenter_windows.csv."""
