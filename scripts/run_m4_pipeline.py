@@ -10,6 +10,7 @@ from speech_feedback.m4_calibration.audit import audit_folder
 from speech_feedback.m4_calibration.preprocess import to_standard_wav
 from speech_feedback.m2_features.acoustic import analyse_audio
 from speech_feedback.m3_fluency.fluency import analyse_fluency
+import re
 
 AUDIO_EXTS={'.wav','.mp3','.m4a','.aac','.flac','.ogg','.mp4','.mov','.webm'}
 FIELDS=['file','m2_stub','m3_stub','duration_s','pitch_sd_hz','intensity_sd_db','pause_ratio','wpm','filler_count','filler_per_min','hr_mean_bpm','hr_max_bpm','hr_delta_bpm']
@@ -27,7 +28,14 @@ def main():
         to_standard_wav(str(source),str(target))
     rows=[]
     for path in sorted(p for p in normalized.rglob('*.wav') if p.is_file()):
-        m2=analyse_audio(str(path)); m3=analyse_fluency(str(path)); pitch=m2.get('pitch') or {}; pause=m2.get('pause') or {}; hr=m2.get('heart_rate') or {}
+        num = re.match(r"(\d+)", path.stem)
+        hr_file = root / f"data/raw/hr/presenter_{int(num.group(1)):02d}.csv" if num else None
+        hr_path = str(hr_file) if hr_file and hr_file.exists() else None
+        m2 = analyse_audio(str(path), hr_path=hr_path)
+        m3 = analyse_fluency(str(path))
+        pitch = m2.get('pitch') or {}
+        pause = m2.get('pause') or {}
+        hr = m2.get('heart_rate') or {}
         rows.append({'file':str(path.relative_to(root)),'m2_stub':m2.get('stub',False),'m3_stub':m3.get('stub',False),'duration_s':m2.get('duration_s'),'pitch_sd_hz':pitch.get('sd_hz'),'intensity_sd_db':m2.get('intensity_sd_db'),'pause_ratio':pause.get('ratio'),'wpm':m3.get('wpm'),'filler_count':m3.get('filler_count'),'filler_per_min':m3.get('filler_per_min'),'hr_mean_bpm':hr.get('mean_bpm'),'hr_max_bpm':hr.get('max_bpm'),'hr_delta_bpm':hr.get('delta_from_rest_bpm')})
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.open('w',newline='',encoding='utf-8') as f:
