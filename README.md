@@ -41,20 +41,11 @@ This is the final project for the course **EMPATHY - Empathic Computing in Human
 
 ## 2. Project overview
 
-<h2>Project: Developing an Adaptive Automated System for Public Speaking Skills Training</h2>
+<h2>Nerve Factor: Developing an Adaptive Automated System for Public Speaking Skills Training</h2>
 
 ### The problem
 
-Many students give a presentation once and get feedback once, with no chance to practice beforehand or iterate afterward.
-Human coaching helps but is not always available on demand. Delivery also suffers when a speaker is nervous: pace, voice and
-pauses change, and the same behavior (for example, speaking fast) can mean enthusiasm for one person and nervousness for
-another. Generic advice, such as articles or videos, ignores that difference.
-
-### Research question
-
-> Can voice, speech and smartwatch heart-rate cues from a recorded practice speech be combined with transparent rules to
-> flag **possible indicators of nervousness**, so that a system can give cautious, personalized, supportive feedback, and
-> abstain when the evidence is not reliable enough?
+Public speaking, class presentations, and spontaneous speeches are experiences few college students would truly call the highlight of their classes. Students often present once, receive feedback once or not at all, and have little chance to practice beforehand. This project develops an adaptive, automated system that analyzes a recorded practice speech submitted by the user with optional heart rate data from a smart watch, and cautiously grades their performance. The system reports a possible indicator of nervousness (low, moderate, or high) or states that there is insufficient evidence, and it never diagnoses.
 
 ### Computational approach
 
@@ -188,18 +179,6 @@ flowchart LR
 | **M4** Data and calibration | `m4_calibration` | Audit, preprocessing, thresholds, reference labels, resting level, baselines |
 | **M5** Rules and feedback | `m5_rules` | Cue flags, indicator, abstain, feedback selection |
 
-### Implementation status
-
-As of 8 December 2026. _Update this table before submitting._
-
-| Module | Done | Still stubbed or missing |
-| --- | --- | --- |
-| M1 | Streamlit UI (`app/`) wired to `run_analysis()` with consent modal, record/upload, results, abstain, error views and light/dark theme | Real outputs depend on M2–M5 replacing stubs |
-| M2 | Parselmouth voice features (two-pass pitch, intensity SD, adaptive pause detection, voiced ratio), per-segment values, quality flag (short / quiet / noisy / too little voicing), heart rate aligned to the recording with first-minute resting fallback and its own quality block, CLI and tests | Resting level from M4 (FR-4.8) to replace the first-minute fallback |
-| M3 | Filler counting and words-per-minute helpers and tests | Speech-to-text wrapper (model not chosen) |
-| M4 | Heart-rate recording windows and per-presenter summary | Audit, preprocessing, thresholds, baselines, resting-level choice |
-| M5 | Cue flagging | Indicator rules, abstain logic, segments, feedback selection, feedback comments |
-
 ### How M1 connects to M2–M5
 
 The UI stays decoupled from module internals and exchanges data through `speech_feedback.pipeline.run_analysis()` and the contract dicts in `contracts.py`:
@@ -239,16 +218,9 @@ A modular Streamlit app in `app/` that presents a consent dialog, lets the user 
 
 ### Data
 
+[Link to the dataset](https://drive.google.com/drive/folders/10g7JLwMdPKQioeDMFsfxP1w-NncJXfxY?usp=drive_link)
 - **Recordings and interviews:** collected by the team from 13 presenters. Most presenters read a script from a phone.
 - **Heart rate:** one file per presenter, from two sources: an Apple Watch export (`apple_watch`, a reading every few seconds) and a per-second exercise CSV (`exer_csv`). Columns: `presenter, timestamp, heart_rate_bpm, motion_context, source`. Each file is already cut to that presenter's recording window, listed in `config/presenter_windows.csv`. `data/raw/hr/summary.csv` lists readings, coverage and BPM range per presenter.
-- **Reference studies** (not used as data in the code): Chollet et al. (2016) multimodal public speaking corpus.
-
-#### Data and privacy
-
-- Recordings and heart rate come from our own participants. **Heart rate is health-related data.**
-- `data/` is git-ignored. Never commit recordings, heart-rate files, transcripts or labels.
-- Confirm participant consent covers analysis of recordings and heart-rate data before using any file.
-- Nothing leaves the team's machines.
 
 ## 5. Setup and execution
 
@@ -447,16 +419,7 @@ After analysis finishes, the app shows:
 | Evaluation output | `scripts/evaluate.py` | Counts, abstain rate and agreement between the system's indicator and each participant's reference label |
 | `data/raw/hr/summary.csv` | Provided with the data | Readings, coverage and BPM range per presenter |
 
-Evaluation is reported as counts and agreement, not statistical claims, because the sample is small. Some participants are held
-out of threshold-building so tuning and testing do not use the same people.
-
 ## 7. Known limitations
-
-### Incomplete features
-
-See the [implementation status table](#implementation-status). In short: voice features, speech-to-text, preprocessing,
-thresholds, the indicator rules and the feedback comments are not finished. While `thresholds.json` holds `null`
-values, every cue is treated as typical, so results are not meaningful.
 
 ### Limitations of the approach
 
@@ -468,12 +431,6 @@ values, every cue is treated as typical, so results are not meaningful.
 - **Reference labels are approximate.** Interview and self-report labels are subjective.
 - **Same data for tuning and testing** unless participants are held out.
 - **Indicators only.** The system does not detect nervousness or diagnose anything.
-
-### Implementation constraints
-
-- The prototype analyzes finished recordings only; there is no live feedback.
-- Participant data cannot be shared, so reviewers can run the stubs and tests but not the full analysis without the team's files.
-- The default settings in `config/settings.yaml` are placeholders until M4 confirms them on the pilot recordings.
 
 ## 8. References
 
