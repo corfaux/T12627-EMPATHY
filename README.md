@@ -195,7 +195,7 @@ As of 8 December 2026. _Update this table before submitting._
 | Module | Done | Still stubbed or missing |
 | --- | --- | --- |
 | M1 | Streamlit UI (`app/`) wired to `run_analysis()` with consent modal, record/upload, results, abstain, error views and light/dark theme | Real outputs depend on M2–M5 replacing stubs |
-| M2 | Heart-rate loading, summary (mean, max, change from rest, coverage, plausibility) and tests | Parselmouth voice features, quality noise estimate |
+| M2 | Parselmouth voice features (two-pass pitch, intensity SD, adaptive pause detection, voiced ratio), per-segment values, quality flag (short / quiet / noisy / too little voicing), heart rate aligned to the recording with first-minute resting fallback and its own quality block, CLI and tests | Resting level from M4 (FR-4.8) to replace the first-minute fallback |
 | M3 | Filler counting and words-per-minute helpers and tests | Speech-to-text wrapper (model not chosen) |
 | M4 | Heart-rate recording windows and per-presenter summary | Audit, preprocessing, thresholds, baselines, resting-level choice |
 | M5 | Cue flagging | Indicator rules, abstain logic, segments, feedback selection, feedback comments |
