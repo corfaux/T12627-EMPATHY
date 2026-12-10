@@ -23,7 +23,7 @@
 All participants in this project are undergraduate students of the [Department of Software Technology](https://old.dlsu.edu.ph/colleges/ccs/academic-departments/software-technology/) at [De La Salle University](https://www.dlsu.edu.ph/).
 
 **Niña Rica Abogadie**<br>
-Email: 
+Email: nina_abogadie@dlsu.edu.ph
 
 **Rachel Angeline Alba**<br>
 Email: rachel_alba@dlsu.edu.ph
